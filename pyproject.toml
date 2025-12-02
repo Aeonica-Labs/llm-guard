@@ -1,0 +1,90 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aeonica-llm-guard"
+version = "0.1.0"
+description = "Open-source threat detection for LLM applications. Detect prompt injection, PII, PHI, secrets, and toxicity."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.9"
+authors = [
+    { name = "Aeonica", email = "opensource@aeonica.com" }
+]
+keywords = [
+    "llm",
+    "security",
+    "pii",
+    "phi",
+    "hipaa",
+    "prompt-injection",
+    "ai-safety",
+    "guardrails",
+    "detection",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+
+dependencies = []  # Core has zero dependencies!
+
+[project.optional-dependencies]
+nlp = [
+    "spacy>=3.5.0",
+    "presidio-analyzer>=2.2.0",
+]
+ml = [
+    "torch>=2.0.0",
+    "transformers>=4.30.0",
+]
+full = [
+    "aisec-detect[nlp,ml]",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/aeonica/llm-guard"
+Documentation = "https://docs.aeonica.com/llm-guard"
+Repository = "https://github.com/aeonica/llm-guard"
+Issues = "https://github.com/aeonica/llm-guard/issues"
+Changelog = "https://github.com/aeonica/llm-guard/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llm_guard"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.black]
+line-length = 100
+target-version = ["py39", "py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4"]
+
+[tool.mypy]
+python_version = "3.9"
+strict = true
+warn_return_any = true
+warn_unused_ignores = true
